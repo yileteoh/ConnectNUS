@@ -1,4 +1,6 @@
 // backend/server.js
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true }); // Load environment variables before importing routes/config
 const http = require('http'); // Import the http module to create a server
 const express = require('express'); // Import the express module to create an Express application
 const cors = require('cors'); // Import the cors module to handle Cross-Origin Resource Sharing
@@ -6,7 +8,6 @@ const { Server } = require('socket.io'); // Import the Server class from the soc
 const routes = require('./routes'); // Import the routes defined in the routes.js file
 const { saveMessage, setUnreadForParticipants } = require('./controllers/chatController');
 const { startAllCronJobs } = require('./cronJobs'); // Import the startAllCronJobs function from the cronJobs.js file
-require('dotenv').config(); // Load environment variables from a .env file into process.env
 
 // Create an Express application
 const app = express();
