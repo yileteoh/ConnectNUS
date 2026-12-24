@@ -1,0 +1,37 @@
+# Files that Expo's cloud builds must not receive.
+#
+# When this file exists, Expo uses it INSTEAD OF .gitignore. That lets these two
+# files reach the build even though git ignores them:
+#   frontend/app.config.js
+#   frontend/google-services.json   (needed for Android push notifications)
+
+# Secrets
+.env
+.env*.local
+serviceAccountKey.json
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# Dependencies and generated files
+node_modules/
+dist/
+web-build/
+.expo/
+.kotlin/
+/frontend/ios
+/frontend/android
+expo-env.d.ts
+.metro-health-check*
+*.tsbuildinfo
+
+# Logs and system files
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.orig.*
+.DS_Store
+Thumbs.db

@@ -123,6 +123,28 @@ npx eas-cli build --platform android --profile preview
 
 Keep `tar` at version 7 in the `overrides` section of `frontend/package.json`. Expo SDK 54 can't build the Android app with version 8.
 
+### Android push notifications
+
+Android notifications are delivered through Firebase. Three things connect them:
+
+1. **`frontend/google-services.json`:** download it from your Firebase project settings, under the Android app `com.connectnus.app`.
+2. **`frontend/app.config.js`:** create it with this code, which points the build to that file:
+
+   ```js
+   const { expo } = require('./app.json');
+
+   export default {
+     expo: {
+       ...expo,
+       android: { ...expo.android, googleServicesFile: './google-services.json' },
+     },
+   };
+   ```
+
+3. **A Firebase service account key:** upload it in the Expo project under Credentials, in the "FCM V1 service account key" section of the Android app. It can be the same key the backend uses. If you replace that key later, upload the new one in Expo too, or notifications stop.
+
+Git ignores the first two files, but `.easignore` still lets them reach Expo's builds. Expo reads `.easignore` instead of `.gitignore`, so list any new secret file in both.
+
 ## Technical Proof of Concept
 
 [Click here for the Technical PoC video link](https://youtu.be/2NjtpPkxi4k)
